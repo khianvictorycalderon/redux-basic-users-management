@@ -5,5 +5,5 @@ export default function App() {
         <h1 className="text-2xl font-bold">Redux Basic User Management</h1>
       </div>
     </div>
-  )
+  );
 }
