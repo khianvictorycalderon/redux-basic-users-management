@@ -17,6 +17,7 @@ const userSlice = createSlice({
             state.push(action.payload);
         },
         removeUser: (state, action: PayloadAction<number>) => {
+            // Remove a specific user based on an index
             state.splice(action.payload, 1);
         }
     }
