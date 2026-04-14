@@ -1,11 +1,1 @@
-import { configureStore } from "@reduxjs/toolkit";
-import userReducer from '../feature/userSlice';
-
-export const store = configureStore({
-    reducer: {
-        user: userReducer
-    }
-});
-
-export type RootState = ReturnType<typeof store.getState>;
-export type Dispatch = typeof store.dispatch;
+// Restart (From Scratch)
