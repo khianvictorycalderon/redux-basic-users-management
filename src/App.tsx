@@ -10,29 +10,41 @@ export default function App() {
   const users = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
 
-  const [userInput, setUserInput] = useState<string>("");
+  const [firstNameInput, setFirstNameInput] = useState<string>("");
+  const [lastNameInput, setLastNameInput] = useState<string>("");
 
   return (
     <div className="flex h-screen w-screen items-center justify-center">
       <div className="text-center">
 
-        <input 
-          type="text"
-          className="border border-black rounded-md p-2"
-          value={userInput}
-          onChange={(e) => setUserInput(e.target.value)}
-        />
+        <div className="flex gap-2 my-4">
+          <input 
+            type="text"
+            className="border border-black rounded-md p-2"
+            value={firstNameInput}
+            onChange={(e) => setFirstNameInput(e.target.value)}
+            placeholder="Enter first name..."
+          />
 
-        <br/>
+          <input 
+            type="text"
+            className="border border-black rounded-md p-2"
+            value={lastNameInput}
+            onChange={(e) => setLastNameInput(e.target.value)}
+            placeholder="Enter last name..."
+          />
 
-        <button 
-          className="my-2 px-6 py-2 rounded-md bg-blue-600 text-white cursor-pointer"
-        >
-          Add User
-        </button>
+          <br/>
+
+          <button 
+            className="px-6 py-2 rounded-md bg-blue-600 text-white cursor-pointer"
+          >
+            Add User
+          </button>
+        </div>
         
         <table className="
-          border border-collapse 
+          border border-collapse w-full
           [&_td]:border [&_td]:p-2
           [&_th]:border [&_th]:p-2
           ">
@@ -51,6 +63,7 @@ export default function App() {
                 <td>
                   <button
                     className="px-6 py-2 rounded-md bg-red-600 text-white cursor-pointer"
+                    onClick={() => dispatch(removeUser(index))}
                   >
                     Delete
                   </button>
