@@ -31,11 +31,34 @@ export default function App() {
           Add User
         </button>
         
-        {users.map((user, index) => (
-          <div>
-
-          </div>
-        ))}
+        <table className="
+          border border-collapse 
+          [&_td]:border [&_td]:p-2
+          [&_th]:border [&_th]:p-2
+          ">
+          <thead>
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map((user, index) => (
+              <tr>
+                <td>{user.first_name}</td>
+                <td>{user.last_name}</td>
+                <td>
+                  <button
+                    className="px-6 py-2 rounded-md bg-red-600 text-white cursor-pointer"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
       </div>
     </div>
