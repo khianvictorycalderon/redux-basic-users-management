@@ -38,6 +38,25 @@ export default function App() {
 
           <button 
             className="px-6 py-2 rounded-md bg-blue-600 text-white cursor-pointer"
+            onClick={() => {
+
+              // Validate first
+              if (!firstNameInput.trim() || !lastNameInput.trim()) {
+                alert("Both first and last name are required!");
+                return
+              }
+
+              // If passed the validation
+              dispatch(addUser({
+                first_name: firstNameInput,
+                last_name: lastNameInput
+              }));
+
+              // Then clears the input
+              setFirstNameInput("");
+              setLastNameInput("");
+
+            }}
           >
             Add User
           </button>
