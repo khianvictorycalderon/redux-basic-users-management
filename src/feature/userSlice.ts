@@ -22,4 +22,4 @@ const userSlice = createSlice({
 });
 
 export const { addUser, removeUser } = userSlice.actions;
-export default userSlice; // To be use in store.ts
+export default userSlice.reducer; // To be use in store.ts
