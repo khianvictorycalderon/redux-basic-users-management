@@ -22,7 +22,7 @@ You don’t need to install anything manually, as all dependencies are already m
 This section is provided for reference only, to give you insight into how the project was set up.
 
 ## Dependencies
-- `npm install tailwindcss @tailwindcss/vite react-redux @reactjs/toolkit`
+- `npm install tailwindcss @tailwindcss/vite react-redux @reduxjs/toolkit`
 
 ## Configuration Dependencies
 - Update `vite.config.ts`:
